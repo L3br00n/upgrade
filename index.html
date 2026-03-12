@@ -1,0 +1,370 @@
+<!doctype html>
+<html>
+<head>
+<meta charset=UTF-8>
+<title>Loader Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root{
+--bg-dark:#0a0a0f;
+--panel:#141420;
+--panel2:#1d1d2e;
+
+--purple:#b88cff;
+--purple-light:#d7c1ff;
+--purple-dark:#7a55ff;
+
+--text:#f4f4ff;
+--text-dim:#bdbde2;
+
+--border:#2a2a40;
+--glow:rgba(160,120,255,0.35);
+}
+
+*{
+box-sizing:border-box;
+}
+
+html,body{
+margin:0;
+padding:0;
+color:var(--text);
+font-family:'Inter',sans-serif;
+background:var(--bg-dark);
+overflow-x:hidden;
+}
+
+/* animated dotted background */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:200%;
+height:200%;
+
+background-image:
+radial-gradient(circle, rgba(200,170,255,0.25) 1px, transparent 1px);
+
+background-size:30px 30px;
+
+opacity:.25;
+
+animation:moveDots 40s linear infinite;
+
+pointer-events:none;
+}
+
+@keyframes moveDots{
+0%{transform:translate(0,0);}
+100%{transform:translate(-200px,-200px);}
+}
+
+/* layout */
+
+body{
+max-width:1000px;
+margin:auto;
+padding:25px;
+}
+
+/* titles */
+
+h1{
+text-align:center;
+margin:20px 0 10px;
+font-size:32px;
+color:white;
+
+text-shadow:
+0 0 10px var(--glow),
+0 0 25px var(--glow);
+}
+
+h2{
+margin:0 0 14px;
+font-size:16px;
+color:var(--purple-light);
+}
+
+h3{
+text-align:center;
+font-size:13px;
+color:var(--text-dim);
+margin-bottom:20px;
+}
+
+/* category cards */
+
+.category{
+background:linear-gradient(145deg,var(--panel),var(--panel2));
+border:1px solid var(--border);
+border-radius:14px;
+
+padding:18px;
+margin:22px 0;
+
+backdrop-filter:blur(6px);
+
+box-shadow:
+0 0 0 1px rgba(255,255,255,0.02),
+0 10px 35px rgba(0,0,0,0.6),
+0 0 25px rgba(140,100,255,0.05);
+}
+
+/* buttons */
+
+button{
+width:100%;
+margin:7px 0;
+padding:12px;
+
+background:linear-gradient(145deg,#1c1c2e,#23233a);
+
+border:1px solid var(--border);
+border-radius:8px;
+
+color:var(--text);
+
+font-size:13px;
+font-weight:600;
+
+cursor:pointer;
+
+transition:
+transform .12s,
+background .2s,
+box-shadow .2s;
+}
+
+button:hover{
+background:linear-gradient(145deg,#242444,#2f2f55);
+
+box-shadow:
+0 0 10px rgba(170,130,255,0.2);
+
+transform:translateY(-2px);
+}
+
+button:active{
+transform:scale(.97);
+}
+
+/* starred buttons */
+
+.starred{
+background:linear-gradient(145deg,#8a5cff,#a87dff);
+color:white;
+border:1px solid #6f45ff;
+
+box-shadow:0 0 15px rgba(160,120,255,0.35);
+}
+
+.starred:hover{
+background:linear-gradient(145deg,#9a70ff,#b893ff);
+}
+
+/* panic button */
+
+#panicBtn{
+background:linear-gradient(145deg,#ff4c6a,#d92d4e);
+border:1px solid #a81c39;
+}
+
+#panicBtn:hover{
+background:linear-gradient(145deg,#ff5f7c,#e13a5c);
+}
+
+/* misc */
+
+.centerp{
+text-align:center;
+}
+
+button:focus-visible{
+outline:2px solid var(--purple-light);
+outline-offset:2px;
+}
+</style>
+</head>
+<body>
+<h1>Client Loader</h1>
+<h3> remember to click 5 times on loading screen </h3>
+<button id=panicBtn onclick='document.open(),document.write("&lt;html&gt;&lt;body style=&quot;background:white;margin:0&quot;&gt;&lt;/body&gt;&lt;/html&gt;"),document.close()'>PANIC BUTTON</button>
+<button id=setKey onclick='this.innerText="SET KEYBIND: ...",window.awaitKey=!0,window.onkeydown=function(n){window.awaitKey&&(window.panicKey=n.key,document.getElementById("setKey").innerText="SET KEYBIND: "+n.key,window.awaitKey=!1,window.onkeydown=function(n){n.key===window.panicKey&&document.getElementById("panicBtn").click()})}'>SET KEYBIND: [EMPTY]</button>
+<button onclick='const w=window.open("about:blank");fetch("https://raw.githubusercontent.com/L3br00n/Doc-Iframe-1/refs/heads/main/index.html").then((e=>e.text())).then((e=>{w.document.open(),w.document.write(e),w.document.close()}))'>
+All Game Scripts
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://raw.githubusercontent.com/L3br00n/tools/refs/heads/main/index.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Tools
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://raw.githubusercontent.com/L3br00n/browser/refs/heads/main/index.html").then((e=>e.text())).then((e=>{w.document.open(),w.document.write(e),w.document.close()}))'>
+Iframe Browser (Might not work)
+</button>
+<div id=regular class=category>
+<h2>Regular Clients</h2>
+<button onclick="const w = window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       const html = `
+                       &lt;html&gt;
+                       &lt;head&gt;
+                       &lt;title&gt;Minecraft 1.8&lt;/title&gt;
+                       &lt;meta charset=&quot;UTF-8&quot; /&gt;
+                       &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+                       &lt;style&gt;
+                       html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+                       #game_frame { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background-color: #000; }
+                       &lt;/style&gt;
+                       &lt;script type=&quot;text/javascript&quot; src=&quot;https://cdn.jsdelivr.net/gh/bubbls/loltheygotbannedfromjsdelivr@38f40924ae70b843f3d4d0a5dc3d6ba13ca3a461/classes.min.js&quot;&gt;&lt;/script&gt;
+                       &lt;script type=&quot;text/javascript&quot; src=&quot;https://cdn.jsdelivr.net/gh/bubbls/loltheygotbannedfromjsdelivr@38f40924ae70b843f3d4d0a5dc3d6ba13ca3a461/fix-webm-duration.js&quot;&gt;&lt;/script&gt;
+                       &lt;script type=&quot;text/javascript&quot;&gt;
+                       window.addEventListener(&quot;load&quot;, () =&gt; {
+                       window.focus();
+                       document.body.addEventListener(&quot;click&quot;, () =&gt; window.focus(), false);
+                       if (!window.eaglercraftXOpts) {
+                       window.eaglercraftXOpts = {
+                       container: &quot;game_frame&quot;,
+                       assetsURI: &quot;https://cdn.jsdelivr.net/gh/bubbls/loltheygotbannedfromjsdelivr@38f40924ae70b843f3d4d0a5dc3d6ba13ca3a461/assets.epk&quot;,
+                       localesURI: &quot;lang/&quot;,
+                       servers: [
+                       { addr: &quot;wss://mc.arch.lol/&quot;, name: &quot;ArchMC&quot; },
+                       { addr: &quot;wss://mc.asspixel.net&quot;, name: &quot;AssPixel&quot; },
+                       { addr: &quot;wss://sus.shhnowisnottheti.me&quot;, name: &quot;Ayunboom&quot; },
+                       { addr: &quot;wss://aeon-network.net/1.8&quot;, name: &quot;Aeon&quot; },
+                       { addr: &quot;wss://zentic.org/&quot;, name: &quot;Zentic&quot; }
+                       ]
+                       };
+                       }
+                       let container = document.querySelector(&quot;#&quot; + window.eaglercraftXOpts.container);
+                       if (!container) {
+                       container = document.createElement(&quot;div&quot;);
+                       container.id = window.eaglercraftXOpts.container;
+                       document.body.appendChild(container);
+                       }
+                       try { main(); } catch(e) { console.error(&quot;Error starting EaglercraftX:&quot;, e); }
+                       });
+                       &lt;/script&gt;
+                       &lt;/head&gt;
+                       &lt;body&gt;
+                       &lt;div id=&quot;game_frame&quot;&gt;&lt;/div&gt;
+                       &lt;div class=&quot;_eaglercraftX_wrapper_element&quot;&gt;&lt;/div&gt;
+                       &lt;div id=&quot;_eaglercraftX_crashReason&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt;
+                       &lt;div id=&quot;_eaglercraftX_crashUserAgent&quot; style=&quot;display:none;&quot;&gt;&lt;/div&gt;
+                       &lt;/body&gt;
+                       &lt;/html&gt;
+                       `;
+                       w.document.open();
+                       w.document.write(html);
+                       w.document.close();">Minecraft 1.8</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/vanilla/1.9/EaglercraftY_1.9_Offline_Signed_Client.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Minecraft 1.9</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/vanilla/1.11/EaglercraftZ_1.11.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Minecraft 1.11</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/vanilla/1.12/u2/Eaglercraft_1.12.2_WASM_Offline_Download.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Minecraft 1.12</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ShadowNetworkDevs/Eclipse-Client/refs/heads/main/Eclipse%20Wasm.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Minecraft 1.19</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/modded/eaglymc/u7/Eaglymc_offline_u7_javascript.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Minecraft 1.20</button>
+</div>
+<div id=modded class=category>
+<h2>Modded Clients</h2>
+<button class=starred onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                                     fetch(&quot;https://raw.githubusercontent.com/DhyeyTheEaglercrafter/Resent-5.0-Leaked/refs/heads/main/index.html?t=&quot;+Date.now())
+                                     .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Resent</button>
+<button class=starred onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                                     fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/modded/tuffclient/1.0.0/TuffClient_WASM_Offline.html?t=&quot;+Date.now())
+                                     .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Tuff Client</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/LunaCraftX/LunaClient/refs/heads/main/LunaClientX_en_us.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Luna Client</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/modded/starlike/0.2.0/Starlike_Client_Offline.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Starlike</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/catfoolyou/EagsWebTest/refs/heads/main/Eaglercraft_1.12_Offline_en_US.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">EaglyMC</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/modded/eaglerforge-old/v1.3.2/EaglerForge_v1.3.2_1.8_Offline_International.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Mod Loader</button>
+</div>
+<div id=cheats class=category>
+<h2>Cheat Clients</h2>
+<button class=starred onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                                     fetch(&quot;https://raw.githubusercontent.com/ghjjhghj/DragonX-V5/refs/heads/main/index.html?t=&quot;+Date.now())
+                                     .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Dragon V1.5 / V5</button>
+<button class=starred onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                                     fetch(&quot;https://raw.githubusercontent.com/ceemeck/eaglercraft-fork/refs/heads/main/modded/justinclient/v3/beta-9/v3b9.html?t=&quot;+Date.now())
+                                     .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Justin Client</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/odinhansen26-source/Eaglercraft-hacks/refs/heads/main/AutoClient.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">AutoClient</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/ProxyNova-MC/EaglerHacks/refs/heads/main/DragonX%20V3%20Client.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">DragonX V3</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/iBwrnn/EaglerClientArchive-1.8/refs/heads/main/Clients/Hacked/UwUClient%20v1%20Full.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">UwU Client</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/FlamePVPCodes/Eaglercraft-Clients/refs/heads/main/flameclient%203.7.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Flame Client</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/HighlandsGames/highlandsgames.github.io/refs/heads/main/index.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Highlander</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/iBwrnn/EaglerClientArchive-1.8/refs/heads/main/Clients/Hacked/PremiumDragonv2.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">DragonX 1.1</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/iBwrnn/EaglerClientArchive-1.8/refs/heads/main/Clients/Hacked/DragonX_V4.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">DragonX V4</button>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/dhyeybg5-hash/WurstX-Client-6.35.3/refs/heads/main/WurstX_b2_1.8_WASM-GC_Offline_Download.html?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">WurstX</button>
+</div>
+<div id=cheats class=category>
+<h2>Game Launchers</h2>
+<button class=starred onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                                     fetch(&quot;https://raw.githubusercontent.com/L3br00n/L3br0n-Proxy-Cloaker/refs/heads/main/Index.html?t=&quot;+Date.now())
+                                     .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Website Cloaker</button>
+<p class=centerp>Website Cloaker has Preloads
+<button class=starred onclick='const w=window.open("about:blank");fetch("https://raw.githubusercontent.com/L3br00n/HtmlIframe/refs/heads/main/index").then((e=>e.text())).then((e=>{w.document.open(),w.document.write(e),w.document.close()}))'>
+Html Editor
+</button>
+<button class=starre onclick='const w=window.open("about:blank");fetch("https://raw.githubusercontent.com/L3br00n/chat/refs/heads/main/index.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+WMS CHAT
+</button>
+</p><h2>Games</h2>
+<button onclick="const w=window.open(&quot;about:blank&quot;,&quot;_blank&quot;);
+                       fetch(&quot;https://raw.githubusercontent.com/L3br00n/Bloon-Td-5/refs/heads/main/index?t=&quot;+Date.now())
+                       .then(r=&gt;r.text()).then(h=&gt;{w.document.open();w.document.write(h);w.document.close();});">Bloons TD 5</button>
+<button onclick='const w=window.open("about:blank");fetch("https://cdn.jsdelivr.net/gh/gn-math/html@main/588.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Mario 64
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://cdn.jsdelivr.net/gh/gn-math/html@main/547.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Baseball Bros
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://cdn.jsdelivr.net/gh/gn-math/html@main/285.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Basketball Bros
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://cdn.jsdelivr.net/gh/gn-math/html@main/66.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Basketball Random
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://cdn.jsdelivr.net/gh/gn-math/html@main/0.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Bowmasters
+</button>
+<h2>Extra</h2>
+<button onclick='const w=window.open("about:blank"),rand=Math.floor(500*Math.random())+1;fetch(`https://cdn.jsdelivr.net/gh/gn-math/html@main/${rand}.html`).then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+Random Game
+</button>
+<button onclick='const w=window.open("about:blank");fetch("https://raw.githubusercontent.com/L3br00n/Disco/refs/heads/main/index.html").then((t=>t.text())).then((t=>{w.document.open(),w.document.write(t),w.document.close()}))'>
+DISCORD IN ABOUT:BLANK
+</button>
+</div>
+</body>
+</html>
